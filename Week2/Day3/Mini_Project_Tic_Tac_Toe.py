@@ -2,7 +2,7 @@
 #Step 1: Representing the Game Board
 """You’ll need a way to represent the 3x3 grid.
 A list of lists (a 2D list) is a good choice.
-Initially, each cell in the grid should be empty (e.g., represented by a space ‘ ‘)."""
+Initially, each cell in the grid should be empty."""
 
 board_game = [[ ' ', ' ', ' '], [ ' ', ' ', ' '],[ ' ', ' ', ' ']]
 
@@ -23,21 +23,25 @@ def display_board():
 #Step 3:Getting Player Input
 
 def player_input(player):
-    row = int(input("Choose a row (1-3): ")) - 1
-    column = int(input("Choose a column (1-3): ")) - 1
+    while True:
+        try:
+            row = int(input("Choose a row (1-3): ")) - 1
+            column = int(input("Choose a column (1-3): ")) - 1
+        except ValueError:
+                print("Please enter a number!")
+                continue  # go back and ask again
 
-    if row < 0 or row > 2 or column < 0 or column > 2:
-        print("This position does not exist!")
+        if row < 0 or row > 2 or column < 0 or column > 2:
+            print("This position does not exist!")
 
-    elif board_game[row][column] == ' ':
-        board_game[row][column] = player
+        elif board_game[row][column] != ' ':
+            print("This position is already occupied!")
 
-    else:
-        print("This position is already occupied!")
+        else:
+            board_game[row][column] = player
+            break  # valid play, we break the loop
 
-    display_board()
-
-#Step 4: Step 4: Checking for a Winner
+#Step 4: Checking for a Winner
 
 """Create a function called check_win(board, player) to check if the current player has won.
 The function should check all possible winning combinations (rows, columns, diagonals).
@@ -64,6 +68,8 @@ def check_win(board, player):
     if board[0][2] == player and board[1][1] == player and board[2][0] == player:
         return True
 
+    return False
+
 #Step 5 Checking for a Tie
 
 """Create a function to check if the game has resulted in a tie.
@@ -83,7 +89,7 @@ def check_tie(board):
 
     #Step 6
 
-    def play():
+def play():
 
     current_player = 'X'
     game_over = False
@@ -117,6 +123,3 @@ def check_tie(board):
 
 
 play()
-
-
-
